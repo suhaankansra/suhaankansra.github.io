@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RollWhisk — Swipe away the clutter. Keep the memories.</title>
+    <meta
+      name="description"
+      content="RollWhisk is a private camera roll cleanup app for iOS and Android. Swipe through your photos, settle near-identical shots in Memory Duels, and confirm every deletion yourself."
+    />
+    <meta name="theme-color" content="#09090B" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="RollWhisk home">
+          <img src="assets/icon.png" alt="" width="32" height="32" class="brand-mark" />
+          <span>RollWhisk</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="#how">How it works</a>
+          <a href="#duels">Memory Duels</a>
+          <a href="#safety">Safety</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#screens">Screens</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="status-pill"><span class="dot"></span> Alpha 0.1.0 · in development</p>
+            <h1>Swipe away the clutter.<br /><span class="accent">Keep the memories.</span></h1>
+            <p class="lead">
+              RollWhisk turns camera roll cleanup into a few calm minutes of swiping. It reads your photos on your
+              phone, groups the near-identical ones, and never deletes anything until you say yes.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#demo">Try the swipe demo</a>
+              <a class="btn btn-ghost" href="#screens">See the screens</a>
+            </div>
+            <p class="fine-print">
+              Not on the App Store or Google Play yet. Alpha builds run on iOS and Android simulators.
+            </p>
+            <ul class="trust-row" aria-label="Highlights">
+              <li>No account</li>
+              <li>No uploads</li>
+              <li>No ads</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="glow"></div>
+            <figure class="phone phone-hero">
+              <img src="assets/screens/swipe-deck.jpg" alt="" width="450" height="1000" />
+            </figure>
+            <div class="float-chip chip-a">
+              <span class="chip-icon keep">✓</span>
+              <div>
+                <strong>Kept</strong>
+                <small>Favourites are protected</small>
+              </div>
+            </div>
+            <div class="float-chip chip-b">
+              <span class="chip-icon gold">★</span>
+              <div>
+                <strong>2 in review</strong>
+                <small>≈ 651 KB estimated</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section" id="how">
+        <div class="wrap">
+          <p class="eyebrow">How it works</p>
+          <h2>Four gestures. That is the whole system.</h2>
+          <p class="section-lead">
+            One card at a time, like a stack of prints. Swipe in any direction and the next photo slides in.
+          </p>
+
+          <div class="gesture-grid">
+            <article class="gesture-card g-delete">
+              <span class="gesture-arrow" aria-hidden="true">←</span>
+              <h3>Left to delete</h3>
+              <p>Adds the photo to your review queue. Nothing leaves your phone yet.</p>
+            </article>
+            <article class="gesture-card g-keep">
+              <span class="gesture-arrow" aria-hidden="true">→</span>
+              <h3>Right to keep</h3>
+              <p>Marks it as a keeper and moves on. Favourites can never be queued for deletion.</p>
+            </article>
+            <article class="gesture-card g-fav">
+              <span class="gesture-arrow" aria-hidden="true">↑</span>
+              <h3>Up to favourite</h3>
+              <p>Flags the ones you love so they stay protected.</p>
+            </article>
+            <article class="gesture-card g-later">
+              <span class="gesture-arrow" aria-hidden="true">↓</span>
+              <h3>Down for later</h3>
+              <p>Skips the hard call. Come back to it when you are ready.</p>
+            </article>
+          </div>
+
+          <div class="how-extra">
+            <div class="mini-feature">
+              <h3>Undo is always there</h3>
+              <p>Changed your mind? Undo steps back through your decisions, backed by the local database.</p>
+            </div>
+            <div class="mini-feature">
+              <h3>Zoom in before you decide</h3>
+              <p>Double tap or pinch to inspect a photo. Swiping pauses while you are zoomed in.</p>
+            </div>
+            <div class="mini-feature">
+              <h3>Videos play in place</h3>
+              <p>Videos autoplay muted with simple controls, so you can judge them without leaving the deck.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive demo -->
+      <section class="section section-alt" id="demo">
+        <div class="wrap demo-grid">
+          <div class="demo-copy">
+            <p class="eyebrow">Try it</p>
+            <h2>Swipe a card right here.</h2>
+            <p class="section-lead">
+              Drag the card with your mouse or finger. Pull it left, right, up or down. This is a small web toy that
+              copies the gesture from the app. It saves nothing and deletes nothing.
+            </p>
+            <div class="demo-buttons" role="group" aria-label="Demo actions">
+              <button class="btn btn-small btn-delete" type="button" data-demo="delete">← Delete</button>
+              <button class="btn btn-small btn-keep" type="button" data-demo="keep">Keep →</button>
+              <button class="btn btn-small btn-fav" type="button" data-demo="favourite">↑ Favourite</button>
+              <button class="btn btn-small btn-later" type="button" data-demo="later">↓ Later</button>
+            </div>
+            <p class="demo-count" aria-live="polite">
+              <span id="demo-reviewed">0</span> cards tried in this demo
+            </p>
+            <button class="link-btn" type="button" id="demo-reset">Reset the deck</button>
+          </div>
+
+          <div class="demo-stage">
+            <div class="demo-stack" id="demo-stack">
+              <div class="demo-card" id="demo-card" tabindex="0" role="img" aria-label="Demo photo: a cup of coffee and a croissant on a table">
+                <img src="assets/demo/coffee.jpg" alt="" draggable="false" />
+                <div class="demo-overlay overlay-keep" aria-hidden="true">KEEP</div>
+                <div class="demo-overlay overlay-delete" aria-hidden="true">DELETE</div>
+                <div class="demo-overlay overlay-fav" aria-hidden="true">FAVOURITE</div>
+                <div class="demo-overlay overlay-later" aria-hidden="true">LATER</div>
+              </div>
+            </div>
+            <p class="demo-hint" id="demo-hint">Drag the card, or use the buttons.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Memory Duels -->
+      <section class="section" id="duels">
+        <div class="wrap">
+          <div class="split">
+            <div class="split-copy">
+              <p class="eyebrow">Flagship feature</p>
+              <h2>Memory Duels: let the best shot win.</h2>
+              <p class="section-lead">
+                You took five photos of the same moment. RollWhisk finds them on your device, then shows them two at a
+                time.
+              </p>
+              <ul class="check-list">
+                <li>Near-identical photos are grouped on your phone. Nothing is uploaded.</li>
+                <li>Choose how many keepers you want: 2, 3, 5 or a custom number.</li>
+                <li>Tap the photo you prefer. Keep both or reject both at any time.</li>
+                <li>Undo every comparison. Suggestions show a plain reason, such as "Sharpest in this set".</li>
+                <li>Winners stay. The rest waits in your review queue, not in the bin.</li>
+                <li>Finish with a result card you can share. Photos stay out of it unless you turn them on.</li>
+              </ul>
+            </div>
+            <div class="split-visual">
+              <figure class="phone phone-tilt-left">
+                <img src="assets/screens/duels-compare.jpg" alt="Memory Duels comparison screen with two similar coffee photos and a suggestion badge" width="450" height="1000" loading="lazy" />
+              </figure>
+              <figure class="phone phone-tilt-right">
+                <img src="assets/screens/duels-result.jpg" alt="Memory Duels result screen showing kept photos and the review queue count" width="450" height="1000" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Safety -->
+      <section class="section section-alt" id="safety">
+        <div class="wrap">
+          <p class="eyebrow">Safe deletion</p>
+          <h2>Three steps before anything is removed.</h2>
+          <p class="section-lead">
+            RollWhisk never deletes on its own. A left swipe is only a suggestion. You stay in control until the end.
+          </p>
+
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num">1</span>
+              <h3>Swipe left</h3>
+              <p>The photo joins your review queue. The queue is saved on the device, so you can close the app and come back.</p>
+            </li>
+            <li class="step">
+              <span class="step-num">2</span>
+              <h3>Review the queue</h3>
+              <p>Look at each item again. Deselect, restore one, or restore all. Favourites are never queued.</p>
+            </li>
+            <li class="step">
+              <span class="step-num">3</span>
+              <h3>Your device asks</h3>
+              <p>RollWhisk shows its own warning, then the phone's own delete dialog. If you cancel or it fails, everything stays in the queue.</p>
+            </li>
+          </ol>
+
+          <div class="callout">
+            <strong>About synced photos.</strong>
+            <p>
+              Deleting a photo that is synced to a cloud account may also remove it from other devices signed into the
+              same account. The app warns you about this before the system dialog.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy -->
+      <section class="section" id="privacy">
+        <div class="wrap">
+          <p class="eyebrow">Privacy</p>
+          <h2>Your memories stay yours.</h2>
+          <p class="section-lead">
+            RollWhisk is built as a private tool, not a service that collects your photos.
+          </p>
+
+          <div class="privacy-grid">
+            <article class="privacy-card">
+              <span class="privacy-icon" aria-hidden="true">◉</span>
+              <h3>On-device analysis</h3>
+              <p>Sharpness, exposure, grouping and quality checks run on your phone. No photo is uploaded.</p>
+            </article>
+            <article class="privacy-card">
+              <span class="privacy-icon" aria-hidden="true">✓</span>
+              <h3>You confirm every deletion</h3>
+              <p>Swiping left only adds a photo to a review queue. Your device asks again before anything is removed.</p>
+            </article>
+            <article class="privacy-card">
+              <span class="privacy-icon" aria-hidden="true">∅</span>
+              <h3>No account needed</h3>
+              <p>No sign-up, no tracking, no ads. Decisions are stored with local photo identifiers.</p>
+            </article>
+            <article class="privacy-card">
+              <span class="privacy-icon" aria-hidden="true">⌂</span>
+              <h3>Works offline</h3>
+              <p>Your library and cleanup progress stay available without a connection.</p>
+            </article>
+            <article class="privacy-card">
+              <span class="privacy-icon" aria-hidden="true">⚿</span>
+              <h3>Optional app lock</h3>
+              <p>Use Face ID, Touch ID or your fingerprint to lock RollWhisk when you hand over your phone.</p>
+            </article>
+            <article class="privacy-card">
+              <span class="privacy-icon" aria-hidden="true">↺</span>
+              <h3>Reset all data</h3>
+              <p>Clear your decisions, queue and progress from Settings whenever you want.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- More features -->
+      <section class="section section-alt" id="features">
+        <div class="wrap">
+          <p class="eyebrow">More in the app</p>
+          <h2>Small tools for a big camera roll.</h2>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <h3>Smart collections</h3>
+              <p>Screenshots, screen recordings, videos, large videos, portraits, favourites, older than two years, documents and receipts. Duplicates, similar shots and blurry photos appear after on-device analysis.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Time Capsule</h3>
+              <p>Photos from today's date in past years. Keep them, favourite them, or send them to review.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Daily 25</h3>
+              <p>A small daily goal with a streak. Twenty-five photos is enough to feel lighter.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Monthly cleanup</h3>
+              <p>Walk through your library month by month, with real counts and saved progress.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Insights</h3>
+              <p>Reviewed counts, kept memories, time spent, weekly and monthly charts, and seven achievements. All measured from your local decisions.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Storage goal</h3>
+              <p>Set a cleanup target and watch your progress. Sizes are labelled as estimates, because the app never invents exact numbers.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screens -->
+      <section class="section" id="screens">
+        <div class="wrap">
+          <p class="eyebrow">Screens</p>
+          <h2>Real screens from the app.</h2>
+          <p class="section-lead">
+            These are captures from the alpha build running on simulators with demo photos. Swipe or scroll the row.
+          </p>
+        </div>
+        <div class="gallery" role="region" aria-label="App screenshots" tabindex="0">
+          <figure class="shot">
+            <img src="assets/screens/onboarding-ios.jpg" alt="Onboarding screen: Your camera roll deserves a fresh start" width="450" height="1000" loading="lazy" />
+            <figcaption>Onboarding</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screens/home-dark.jpg" alt="Home screen in dark mode with library count and quick clean options" width="450" height="1000" loading="lazy" />
+            <figcaption>Home</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screens/home-light-ios.jpg" alt="Home screen in light mode on iOS" width="450" height="1000" loading="lazy" />
+            <figcaption>Light mode</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screens/swipe-deck.jpg" alt="Swipe deck showing a photo with action buttons" width="450" height="1000" loading="lazy" />
+            <figcaption>Swipe deck</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screens/gesture-practice.jpg" alt="Gesture practice screen with all four gestures learned" width="450" height="1000" loading="lazy" />
+            <figcaption>Gesture practice</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screens/duels-compare.jpg" alt="Memory Duels comparison of two similar photos" width="450" height="1000" loading="lazy" />
+            <figcaption>Memory Duels</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screens/duels-result.jpg" alt="Memory Duels result screen" width="450" height="1000" loading="lazy" />
+            <figcaption>Duel results</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screens/review-queue.jpg" alt="Review queue with two photos awaiting review" width="450" height="1000" loading="lazy" />
+            <figcaption>Review queue</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screens/insights.jpg" alt="Insights screen with review counts and a weekly chart" width="450" height="1000" loading="lazy" />
+            <figcaption>Insights</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Status -->
+      <section class="section section-alt" id="status">
+        <div class="wrap">
+          <p class="eyebrow">Alpha status</p>
+          <h2>Where RollWhisk is today.</h2>
+          <p class="section-lead">
+            We would rather tell you what is done than pretend it is finished. Here is the honest state of the alpha.
+          </p>
+
+          <div class="status-grid">
+            <article class="status-card">
+              <h3>Android</h3>
+              <p class="status-tag done">Debug build runs</p>
+              <p>The debug app builds and runs on an Android emulator. Onboarding, home, the swipe deck, undo, the session summary, the review queue, the system delete dialog, persistence, insights and Memory Duels were checked with test photos.</p>
+            </article>
+            <article class="status-card">
+              <h3>iOS</h3>
+              <p class="status-tag partial">Launches, partly checked</p>
+              <p>The debug app compiles, installs and launches on the iPhone simulator. Onboarding and Home were seen in dark and light mode. Touch flows still need a full check on iOS.</p>
+            </article>
+            <article class="status-card">
+              <h3>Not done yet</h3>
+              <p class="status-tag todo">Coming later</p>
+              <p>App Store and Google Play releases, in-app purchases, exact file sizes, face detection for selfies and closed eyes, and album exclusion.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq">
+        <div class="wrap narrow">
+          <p class="eyebrow">Questions</p>
+          <h2>Good to know.</h2>
+
+          <details>
+            <summary>Does RollWhisk delete photos by itself?</summary>
+            <p>No. A left swipe only adds a photo to your review queue. Deletion happens only after you confirm in the Review tab and then confirm again in your phone's own system dialog. If you cancel, the photos stay in the queue.</p>
+          </details>
+          <details>
+            <summary>Is it free?</summary>
+            <p>The basics are free. A Pro plan is planned for extras, with prices of $2.99, $14.99 and $29.99. Undo, the review queue and safe deletion will never be paywalled, and there are no ads. Purchases are not connected in the alpha.</p>
+          </details>
+          <details>
+            <summary>What happens to my photos and data?</summary>
+            <p>Nothing leaves your phone. There is no account and no upload. Analysis runs on the device, and decisions are stored locally with photo identifiers. You can reset all data in Settings.</p>
+          </details>
+          <details>
+            <summary>Why do storage sizes say "≈"?</summary>
+            <p>Phones do not always report exact file sizes to apps. RollWhisk estimates sizes from resolution and video duration and always labels them as estimates. Confirmed deletions are counted separately.</p>
+          </details>
+          <details>
+            <summary>Which phones does it support?</summary>
+            <p>RollWhisk is built for iOS and Android with React Native and Expo. The alpha has been run on an Android emulator and an iPhone simulator. Physical devices have not been tested yet.</p>
+          </details>
+          <details>
+            <summary>Can I download it now?</summary>
+            <p>Not yet. RollWhisk is not on the App Store or Google Play. The alpha runs from source; setup steps are in the project README.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Closing CTA -->
+      <section class="closing">
+        <div class="wrap closing-inner">
+          <img src="assets/icon.png" alt="" width="64" height="64" class="closing-mark" />
+          <h2>Your camera roll deserves a fresh start.</h2>
+          <p>Thousands of photos. A few you truly love. RollWhisk helps you find them.</p>
+          <a class="btn btn-primary" href="#demo">Try the swipe demo</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Back to top">
+            <img src="assets/icon.png" alt="" width="24" height="24" class="brand-mark" />
+            <span>RollWhisk</span>
+          </a>
+          <p>Alpha 0.1.0 · Built for iOS and Android.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="#how">How it works</a>
+          <a href="#duels">Memory Duels</a>
+          <a href="#safety">Safety</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+      <div class="wrap footer-note">
+        <p>Screenshots show the real app on simulators with demo photos. The swipe demo on this page is a web toy and saves nothing.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
